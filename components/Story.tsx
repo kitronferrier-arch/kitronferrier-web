@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { dict, type Lang } from '@/lib/content';
 
 const ART: string[][] = [
@@ -21,6 +21,8 @@ const ART: string[][] = [
   ],
 ];
 
+const EASE = [0.22, 0.61, 0.36, 1] as const;
+
 export default function Story({ lang }: { lang: Lang }) {
   const t = dict[lang].home.story;
   const n = t.chapters.length;
@@ -28,11 +30,12 @@ export default function Story({ lang }: { lang: Lang }) {
   const reduce = useReducedMotion();
   const [idx, setIdx] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
   useMotionValueEvent(scrollYProgress, 'change', (p) => {
     const next = Math.max(0, Math.min(n - 1, Math.floor(p * n * 0.999)));
     if (next !== idx) setIdx(next);
   });
-  const c = t.chapters[idx];
+  const fade = reduce ? { duration: 0 } : { duration: 0.5, ease: EASE };
 
   return (
     <section aria-labelledby="story-title">
@@ -41,7 +44,7 @@ export default function Story({ lang }: { lang: Lang }) {
         <p className="mt-4 text-[18px] text-slate max-w-xl">{t.intro}</p>
       </div>
 
-      <div ref={ref} style={{ height: `${n * 85 + 15}vh` }} className="relative">
+      <div ref={ref} style={{ height: `${n * 50 + 60}vh` }} className="relative">
         <div className="sticky top-16 h-[calc(100svh-4rem)] flex flex-col md:flex-row">
           <div className="relative md:w-1/2 h-[42%] md:h-full bg-navy text-white overflow-hidden">
             <div className="absolute top-6 left-6 md:top-10 md:left-10 flex gap-3 font-[family-name:var(--font-display)] font-semibold text-[18px] md:text-[22px]">
@@ -52,62 +55,81 @@ export default function Story({ lang }: { lang: Lang }) {
                 </span>
               ))}
             </div>
-            <div className="absolute inset-x-0 top-12 bottom-36 md:inset-0 flex items-center justify-center" aria-hidden="true">
-              <AnimatePresence mode="wait">
+
+            <div className="absolute inset-x-0 top-12 bottom-36 md:inset-0" aria-hidden="true">
+              {ART.map((paths, a) => (
                 <motion.svg
-                  key={idx}
+                  key={a}
                   viewBox="0 0 420 320"
-                  className="h-full md:h-auto md:w-[62%] max-w-[420px]"
+                  className="absolute inset-0 m-auto h-full md:h-auto md:w-[62%] max-w-[420px]"
                   fill="none"
                   stroke="#E3A83E"
                   strokeWidth={3}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={reduce ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.5 }}
+                  initial={false}
+                  animate={{ opacity: a === idx ? 1 : 0, scale: a === idx ? 1 : 0.97 }}
+                  transition={fade}
                 >
-                  {ART[idx].map((d, i) => (
+                  {paths.map((d, i) => (
                     <motion.path
                       key={i}
                       d={d}
-                      initial={reduce ? false : { pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 1.4, delay: 0.1 + i * 0.08, ease: 'easeInOut' }}
+                      initial={false}
+                      animate={{ pathLength: reduce || a === idx ? 1 : 0 }}
+                      transition={reduce ? { duration: 0 } : { duration: a === idx ? 0.9 : 0.3, delay: a === idx ? 0.05 + i * 0.05 : 0, ease: EASE }}
                     />
                   ))}
                 </motion.svg>
-              </AnimatePresence>
+              ))}
             </div>
+
             <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
-              <p className="text-[14px] text-[#8FA0BA]">{c.when}</p>
-              <p className="h-display text-[56px] md:text-[96px]">{c.big}</p>
-              <div className="mt-4 flex gap-2" aria-hidden="true">
-                {t.chapters.map((ch, i) => (
-                  <span key={ch.big} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= idx ? 'bg-brass' : 'bg-white/25'}`} />
+              <div className="relative h-[20px]">
+                {t.chapters.map((c, i) => (
+                  <motion.p key={c.big} className="absolute inset-0 text-[14px] text-[#8FA0BA]" initial={false} animate={{ opacity: i === idx ? 1 : 0 }} transition={fade}>
+                    {c.when}
+                  </motion.p>
                 ))}
+              </div>
+              <div className="relative h-[60px] md:h-[100px]">
+                {t.chapters.map((c, i) => (
+                  <motion.p
+                    key={c.big}
+                    className="absolute inset-0 h-display text-[56px] md:text-[96px]"
+                    initial={false}
+                    animate={{ opacity: i === idx ? 1 : 0, y: i === idx ? 0 : i < idx ? -14 : 14 }}
+                    transition={fade}
+                  >
+                    {c.big}
+                  </motion.p>
+                ))}
+              </div>
+              <div className="mt-4 h-1 rounded-full bg-white/20 overflow-hidden" aria-hidden="true">
+                <motion.div className="h-full bg-brass origin-left" style={{ scaleX: reduce ? scrollYProgress : progress }} />
               </div>
             </div>
           </div>
 
-          <div className="md:w-1/2 flex-1 flex items-center">
-            <div className="px-6 md:px-16 py-8 max-w-xl" aria-live="polite">
-              <AnimatePresence mode="wait">
+          <div className="md:w-1/2 flex-1 relative">
+            <div className="absolute inset-0" aria-live="polite">
+              {t.chapters.map((c, i) => (
                 <motion.div
-                  key={idx}
-                  initial={reduce ? false : { opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? undefined : { opacity: 0, y: -12 }}
-                  transition={{ duration: 0.4 }}
+                  key={c.big}
+                  className="absolute inset-0 flex flex-col justify-center px-6 md:px-16 max-w-[640px]"
+                  initial={false}
+                  animate={{ opacity: i === idx ? 1 : 0, y: i === idx ? 0 : i < idx ? -18 : 18 }}
+                  transition={fade}
+                  aria-hidden={i !== idx}
+                  style={{ pointerEvents: i === idx ? 'auto' : 'none' }}
                 >
                   <p className="text-[15px] font-semibold text-brass-ink">
-                    {idx + 1} / {n}, {c.where}
+                    {i + 1} / {n}, {c.where}
                   </p>
                   <h3 className="h-section mt-4 text-[34px] md:text-[48px] text-navy">{c.title}</h3>
                   <p className="mt-5 text-[18px] md:text-[19px] leading-relaxed text-slate">{c.body}</p>
                 </motion.div>
-              </AnimatePresence>
+              ))}
             </div>
           </div>
         </div>

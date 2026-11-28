@@ -13,7 +13,7 @@ export default function ExperiencePage({ lang }: { lang: Lang }) {
             <p className="mt-5 text-[19px] leading-relaxed text-mist">{x.intro}</p>
             <a href={RESUME} className="inline-block mt-8 bg-brass text-navy font-semibold text-[16px] px-6 py-3.5 rounded-xl hover:bg-[#ECBA5E]">{t.common.downloadResume}</a>
           </div>
-          <img src="/img/seattle.jpg" alt={lang === 'es' ? 'Kitron frente al horizonte de Seattle' : 'Kitron in front of the Seattle skyline'} className="mt-12 w-full h-[260px] md:h-[440px] object-cover object-[50%_40%] rounded-t-3xl" />
+          <img src="/img/seattle.jpg" alt={lang === 'es' ? 'Kitron frente al horizonte de Seattle' : 'Kitron in front of the Seattle skyline'} className="mt-12 w-full h-[320px] md:h-[600px] object-cover object-[50%_45%] rounded-t-3xl" />
         </div>
       </section>
 
