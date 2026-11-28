@@ -1,18 +1,49 @@
 @import "tailwindcss";
 
-:root {
-  --color-background: #0e0e11;
-  --color-surface: #151519;
-  --color-text-primary: #f4f4f5;
-  --color-text-secondary: rgba(244, 244, 245, 0.72);
-  --color-accent: #c6a85b;
+@theme {
+  --color-navy: #0F2340;
+  --color-navy-2: #16305A;
+  --color-harbor: #1F3A66;
+  --color-line: #2A3E5E;
+  --color-paper: #F4F6F9;
+  --color-brass: #E3A83E;
+  --color-brass-ink: #7A5714;
+  --color-slate: #4A5565;
+  --color-ink: #18202B;
+  --color-mist: #C9D2E0;
+  --color-rule: #DFE4EC;
+
+  --color-sv-navy: #18384a;
+  --color-sv-sky: #3e8eba;
+  --color-sv-pale: #e7f2ff;
+  --color-sv-soft: #c3dfff;
+  --color-sv-ground: #f9fcfe;
+  --color-sv-orange: #fd4607;
+  --color-sv-orange-hover: #b23004;
+  --color-sv-link: #0066cc;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sv-head: "Stack Sans Headline Variable", Arial, sans-serif;
+  --font-sv-body: "Inter Tight Variable", Arial, sans-serif;
+  --font-sv-accent: "DM Serif Display", Georgia, serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 3px; border-radius: 4px; }
+.sv :focus-visible { outline-color: #862802; }
+::selection { background: var(--color-brass); color: var(--color-navy); }
 
-body {
-  background-color: var(--color-background);
-  color: var(--color-text-primary);
+.wrap { max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+@media (min-width: 768px) { .wrap { padding-inline: 40px; } }
+
+.h-display { font-family: var(--font-display); font-weight: 650; letter-spacing: -0.025em; line-height: 1.02; font-variation-settings: "opsz" 96; }
+.h-section { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; }
+
+.photo-slot { background-color: var(--color-harbor); background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 14px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
