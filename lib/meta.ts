@@ -5,7 +5,7 @@ export function pageMeta(lang: Lang, page: string): Metadata {
   const t = dict[lang];
   const names: Record<string, string> = {
     experience: t.nav.experience,
-    builder: t.nav.builder,
+    projects: t.nav.projects,
     spectrumvoip: t.nav.spectrumvoip,
     contact: t.nav.contact,
   };

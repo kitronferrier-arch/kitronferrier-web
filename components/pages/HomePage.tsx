@@ -116,7 +116,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <h2 id="builder-title" className="h-section text-[40px] md:text-[52px] text-navy">{h.builder.title}</h2>
             <p className="mt-4 text-[18px] leading-relaxed text-slate">{h.builder.body}</p>
           </div>
-          <Link href={href(lang, 'builder')} className="font-semibold text-[16px] text-navy underline decoration-brass decoration-2 underline-offset-4">{h.builder.cta}</Link>
+          <Link href={`${href(lang, 'projects')}#appointment-prep`} className="font-semibold text-[16px] text-navy underline decoration-brass decoration-2 underline-offset-4">{h.builder.cta}</Link>
         </div>
         <RunMyDay lang={lang} compact />
       </section>

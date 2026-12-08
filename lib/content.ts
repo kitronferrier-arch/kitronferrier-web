@@ -21,7 +21,7 @@ const en = {
   nav: {
     home: 'Home',
     experience: 'Experience',
-    builder: 'Builder',
+    projects: 'Projects',
     spectrumvoip: 'SpectrumVoIP',
     contact: 'Contact',
     resume: 'Résumé',
@@ -178,7 +178,7 @@ const en = {
     ],
     projectsTitle: 'Projects',
     projects: [
-      { name: 'AI sales operations system', when: '2026', body: 'Scheduled AI agents and reusable skills that prepare appointment briefs, track install and funding status, update the CRM and finish quotes.', link: 'builder' },
+      { name: 'AI sales operations system', when: '2026', body: 'Scheduled AI agents and reusable skills that prepare appointment briefs, track install and funding status, update the CRM and finish quotes.', link: 'projects' },
       { name: 'Simply CVR, co-founder at ProtoLoop, Inc.', when: '', body: 'An AI direct mail platform that sent homeowners a mailer with an AI rendering of their own home and a QR code to a tracked landing page. Signed a paying first customer.', link: '' },
     ],
     educationTitle: 'Education',
@@ -193,21 +193,6 @@ const en = {
       { group: 'Technical', items: 'Claude skills, scheduled tasks and connectors, browser automation, Python, C++, APIs, web development' },
       { group: 'Languages', items: 'English and Spanish, bilingual' },
     ],
-  },
-  builderPage: {
-    title: 'The system behind my sales day',
-    intro: 'Most of a field rep’s day is admin: prep, notes, quotes and follow-up. I built an AI system to handle it, so more of my time goes to customers.',
-    partsTitle: 'What it does',
-    parts: [
-      { title: 'Appointment briefs', body: 'Every evening it builds the next day’s plan: the setter’s notes, addresses verified against real business listings, a leave-by time and a one-tap driving route.' },
-      { title: 'CRM updates', body: 'After each meeting it moves the deal to the right stage in HubSpot and logs discovery notes and next steps.' },
-      { title: 'Quote finishing', body: 'It takes a quote, adds the correct fees, sales tax and totals, and saves the PDF with the right name.' },
-      { title: 'Install and funding tracking', body: 'A daily digest of project manager notes for every deal in onboarding, with install dates, trial end dates and funded value.' },
-    ],
-    builtTitle: 'Built with',
-    built: ['Claude skills, scheduled tasks and connectors', 'Browser automation in my own Chrome', 'Python for the math and the files'],
-    earlierTitle: 'Earlier project',
-    earlier: { name: 'Simply CVR', body: 'As co-founder at ProtoLoop, Inc., I built an AI direct mail platform: homeowners received a mailer with an AI rendering of their own home and a QR code to a tracked landing page. It signed a paying first customer.' },
   },
   contactPage: {
     title: 'Contact',
@@ -275,7 +260,7 @@ const es: Dict = {
   nav: {
     home: 'Inicio',
     experience: 'Experiencia',
-    builder: 'Constructor',
+    projects: 'Proyectos',
     spectrumvoip: 'SpectrumVoIP',
     contact: 'Contacto',
     resume: 'Currículum',
@@ -432,7 +417,7 @@ const es: Dict = {
     ],
     projectsTitle: 'Proyectos',
     projects: [
-      { name: 'Sistema de operaciones de ventas con IA', when: '2026', body: 'Agentes de IA programados y habilidades reutilizables que preparan resúmenes de citas, siguen el estado de instalación y financiamiento, actualizan el CRM y terminan cotizaciones.', link: 'builder' },
+      { name: 'Sistema de operaciones de ventas con IA', when: '2026', body: 'Agentes de IA programados y habilidades reutilizables que preparan resúmenes de citas, siguen el estado de instalación y financiamiento, actualizan el CRM y terminan cotizaciones.', link: 'projects' },
       { name: 'Simply CVR, cofundador en ProtoLoop, Inc.', when: '', body: 'Una plataforma de correo directo con IA que enviaba a los propietarios un volante con una imagen de IA de su propia casa y un código QR a una página medida. Firmó su primer cliente de pago.', link: '' },
     ],
     educationTitle: 'Educación',
@@ -447,21 +432,6 @@ const es: Dict = {
       { group: 'Técnicas', items: 'Habilidades, tareas programadas y conectores de Claude, automatización del navegador, Python, C++, APIs, desarrollo web' },
       { group: 'Idiomas', items: 'Inglés y español, bilingüe' },
     ],
-  },
-  builderPage: {
-    title: 'El sistema detrás de mi día de ventas',
-    intro: 'La mayor parte del día de un vendedor de campo es trabajo administrativo: preparación, notas, cotizaciones y seguimiento. Construí un sistema de IA que lo resuelve, para dedicar más tiempo a los clientes.',
-    partsTitle: 'Qué hace',
-    parts: [
-      { title: 'Resúmenes de citas', body: 'Cada noche arma el plan del día siguiente: las notas del agendador, direcciones verificadas con listados reales, una hora de salida y una ruta de manejo con un toque.' },
-      { title: 'Actualizaciones del CRM', body: 'Después de cada reunión mueve el negocio a la etapa correcta en HubSpot y registra notas y siguientes pasos.' },
-      { title: 'Cotizaciones terminadas', body: 'Toma una cotización, agrega los cargos, impuestos y totales correctos, y guarda el PDF con el nombre correcto.' },
-      { title: 'Seguimiento de instalación y financiamiento', body: 'Un resumen diario de las notas de los gerentes de proyecto para cada negocio en proceso, con fechas de instalación, fin de prueba y valor financiado.' },
-    ],
-    builtTitle: 'Construido con',
-    built: ['Habilidades, tareas programadas y conectores de Claude', 'Automatización del navegador en mi propio Chrome', 'Python para los cálculos y los archivos'],
-    earlierTitle: 'Proyecto anterior',
-    earlier: { name: 'Simply CVR', body: 'Como cofundador en ProtoLoop, Inc., construí una plataforma de correo directo con IA: los propietarios recibían un volante con una imagen de IA de su propia casa y un código QR a una página medida. Firmó su primer cliente de pago.' },
   },
   contactPage: {
     title: 'Contacto',

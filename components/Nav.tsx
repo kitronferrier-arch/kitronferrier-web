@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { dict, href, RESUME, type Lang } from '@/lib/content';
 
-const ITEMS = ['/', 'experience', 'builder', 'spectrumvoip', 'contact'] as const;
+const ITEMS = ['/', 'experience', 'projects', 'spectrumvoip', 'contact'] as const;
 
 function stripLang(path: string) {
   const p = path.replace(/^\/es(?=\/|$)/, '') || '/';
@@ -23,7 +23,7 @@ export default function Nav({ lang }: { lang: Lang }) {
   const labels: Record<(typeof ITEMS)[number], string> = {
     '/': t.home,
     experience: t.experience,
-    builder: t.builder,
+    projects: t.projects,
     spectrumvoip: t.spectrumvoip,
     contact: t.contact,
   };
