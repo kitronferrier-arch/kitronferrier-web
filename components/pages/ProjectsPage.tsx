@@ -610,21 +610,40 @@ function DeckDemo({ lang }: { lang: Lang }) {
 
 function FlyerDemo({ lang }: { lang: Lang }) {
   const d = projectsDict[lang].demos.flyer;
+  const [picked, setPicked] = useState<string[]>([]);
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   return (
-    <Panel title={d.title}>
-      <div className="grid gap-3 grid-cols-2 sm:grid-cols-3">
-        {d.groups.map((g) => (
-          <div key={g.cat} className="bg-paper rounded-xl p-4 flex flex-col gap-2.5">
-            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-navy">{g.cat}</p>
-            <ul className="flex flex-col gap-2">
-              {g.items.map((it) => (
-                <li key={it} className="flex items-center gap-2.5 text-[14px]">
-                  <span className="w-7 h-7 rounded-md bg-[#DFE5EE] flex-none" aria-hidden="true" />
-                  {it}
-                </li>
-              ))}
-            </ul>
+    <Panel
+      title={d.title}
+      action={
+        picked.length > 0 ? (
+          <div className="flex items-center gap-3">
+            <span className="text-[14px] font-semibold text-navy" aria-live="polite">{d.selected.replace('{n}', String(picked.length))}</span>
+            <button type="button" onClick={() => setPicked([])} className={seg(false)}>{d.clear}</button>
           </div>
+        ) : undefined
+      }
+    >
+      <p className="text-[15px] text-slate -mt-2">{d.tip}</p>
+      <div className="flex flex-col gap-5">
+        {d.groups.map((g) => (
+          <fieldset key={g.cat}>
+            <legend className="text-[12px] font-bold uppercase tracking-[0.08em] text-navy">{g.cat}</legend>
+            <div className="mt-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {g.items.map(([id, name]) => {
+                const on = picked.includes(id);
+                return (
+                  <label key={id} className={`cursor-pointer rounded-xl border-2 bg-white p-2 flex flex-col gap-2 transition-colors ${on ? 'border-brass' : 'border-rule hover:border-[#B9C3D2]'}`}>
+                    <img src={`/img/hardware/${id}.webp`} alt="" width={320} height={320} loading="lazy" className="w-full aspect-square object-contain rounded-lg" />
+                    <span className="flex items-start gap-2 text-[13px] font-semibold leading-snug text-ink">
+                      <input type="checkbox" checked={on} onChange={() => toggle(id)} className="mt-0.5 w-4 h-4 flex-none accent-[#0F2340]" />
+                      {name}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
         ))}
       </div>
       <p className="text-[13px] text-slate">{d.note}</p>
