@@ -5,6 +5,7 @@ export type ProjectId =
   | 'field-book'
   | 'quote-builder'
   | 'install-digest'
+  | 'claude-explainer'
   | 'win-analysis'
   | 'kitronferrier-com'
   | 'jaylineferrier-com'
@@ -19,6 +20,7 @@ export const ORDER: { id: ProjectId; cat: Category }[] = [
   { id: 'field-book', cat: 'ai' },
   { id: 'quote-builder', cat: 'ai' },
   { id: 'install-digest', cat: 'ai' },
+  { id: 'claude-explainer', cat: 'ai' },
   { id: 'win-analysis', cat: 'analysis' },
   { id: 'kitronferrier-com', cat: 'launched' },
   { id: 'jaylineferrier-com', cat: 'launched' },
@@ -36,7 +38,7 @@ const en = {
     'The AI systems I run my sales day on, the analysis I used to choose where to prospect, and the products I’ve shipped. Open any project to see it work.',
   walk: 'Start the walkthrough',
   stats: [
-    { n: '10', label: 'projects' },
+    { n: '11', label: 'projects' },
     { n: '4', label: 'AI systems I use every week' },
     { n: '3', label: 'products launched' },
     { n: '2', label: 'languages on my sites' },
@@ -103,6 +105,16 @@ const en = {
         'A daily run that reads the project manager notes for every deal in Clean Order or Ready to Fund, from HubSpot and our internal hub, and saves the install date, trial end, tags and funded value to my Field Book.',
       result: 'One daily view of what’s installing and what will fund this month, so nothing slips between close and billing.',
       tools: ['Claude scheduled tasks', 'Browser automation', 'HubSpot'],
+    },
+    'claude-explainer': {
+      title: 'Intro to Claude Video',
+      badge: '',
+      blurb: 'A one-minute explainer that teaches a first-time user the basics of Claude, built in code around my own voiceover.',
+      problem: 'People new to Claude don’t know where to start. I wanted a short intro I could send my sister before we sat down to set hers up.',
+      built:
+        'I dictated a rough script, Claude tightened it, and I recorded the voiceover. Claude then built the video in code with Remotion, timed each section to the pauses in my recording, and rendered it to MP4.',
+      result: 'Idea to finished video in under an hour, December 2026.',
+      tools: ['Claude', 'Remotion', 'React', 'ffmpeg'],
     },
     'win-analysis': {
       title: 'Win Distribution Analysis',
@@ -299,6 +311,10 @@ const en = {
       clear: 'Clear',
       note: 'Picture and name only, no prices or descriptions, so the customer points at what they want.',
     },
+    video: {
+      title: 'Watch it',
+      note: 'Made for a phone screen. Narrated by me, in English.',
+    },
     cvr: {
       title: 'How a mailer worked',
       steps: [
@@ -320,7 +336,7 @@ const es: ProjectsDict = {
     'Los sistemas de IA con los que organizo mi día de ventas, el análisis que usé para decidir dónde prospectar y los productos que he lanzado. Abre cualquier proyecto para verlo funcionar.',
   walk: 'Comenzar el recorrido',
   stats: [
-    { n: '10', label: 'proyectos' },
+    { n: '11', label: 'proyectos' },
     { n: '4', label: 'sistemas de IA que uso cada semana' },
     { n: '3', label: 'productos lanzados' },
     { n: '2', label: 'idiomas en mis sitios' },
@@ -387,6 +403,16 @@ const es: ProjectsDict = {
         'Una revisión diaria que lee las notas de los gerentes de proyecto de cada negocio en Clean Order o Ready to Fund, en HubSpot y en nuestro portal interno, y guarda la fecha de instalación, el fin de la prueba, las etiquetas y el valor financiado en mi Field Book.',
       result: 'Una vista diaria de lo que se instala y lo que se financia este mes, para que nada se pierda entre el cierre y la facturación.',
       tools: ['Tareas programadas de Claude', 'Automatización del navegador', 'HubSpot'],
+    },
+    'claude-explainer': {
+      title: 'Video: Introducción a Claude',
+      badge: '',
+      blurb: 'Un video de un minuto que le enseña lo básico de Claude a alguien que nunca lo ha usado, construido en código alrededor de mi propia voz.',
+      problem: 'Quien empieza con Claude no sabe por dónde comenzar. Quería una introducción corta para mandarle a mi hermana antes de sentarnos a configurar el suyo.',
+      built:
+        'Dicté un guion en borrador, Claude lo pulió y yo grabé la voz. Después Claude construyó el video en código con Remotion, sincronizó cada sección con las pausas de mi grabación y lo exportó a MP4.',
+      result: 'De la idea al video terminado en menos de una hora, diciembre de 2026.',
+      tools: ['Claude', 'Remotion', 'React', 'ffmpeg'],
     },
     'win-analysis': {
       title: 'Análisis de negocios ganados',
@@ -582,6 +608,10 @@ const es: ProjectsDict = {
       selected: '{n} seleccionados',
       clear: 'Borrar',
       note: 'Solo foto y nombre, sin precios ni descripciones, para que el cliente señale lo que quiere.',
+    },
+    video: {
+      title: 'Míralo',
+      note: 'Hecho para la pantalla del teléfono. Narrado por mí, en inglés.',
     },
     cvr: {
       title: 'Cómo funcionaba un volante',

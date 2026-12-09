@@ -275,6 +275,7 @@ function Demo({ id, lang }: { id: ProjectId; lang: Lang }) {
     case 'field-book': return <FieldDemo lang={lang} />;
     case 'quote-builder': return <QuoteDemo lang={lang} />;
     case 'install-digest': return <DigestDemo lang={lang} />;
+    case 'claude-explainer': return <VideoDemo lang={lang} />;
     case 'win-analysis': return <WinDemo lang={lang} />;
     case 'kitronferrier-com': return <SiteDemo lang={lang} />;
     case 'jaylineferrier-com': return <JayDemo lang={lang} />;
@@ -647,6 +648,25 @@ function FlyerDemo({ lang }: { lang: Lang }) {
         ))}
       </div>
       <p className="text-[13px] text-slate">{d.note}</p>
+    </Panel>
+  );
+}
+
+function VideoDemo({ lang }: { lang: Lang }) {
+  const d = projectsDict[lang].demos.video;
+  return (
+    <Panel title={d.title}>
+      <div className="self-center w-full max-w-[340px] rounded-2xl overflow-hidden border border-rule bg-[#F4EFE6]">
+        <video
+          src="/video/intro-to-claude.mp4"
+          poster="/video/intro-to-claude-poster.jpg"
+          controls
+          playsInline
+          preload="none"
+          className="block w-full aspect-[9/16]"
+        />
+      </div>
+      <p className="text-[13px] text-slate text-center">{d.note}</p>
     </Panel>
   );
 }
